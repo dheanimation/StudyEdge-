@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyEdge</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .meta {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 5px;
+    }
+
+    .priority {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 2px 8px;
+      background: #2563eb;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>📚 StudyEdge</h1>
+
+<select id="subject" onchange="render()">
+  <option value="math">Math</option>
+</select>
+
+<div id="container"></div>
+
+<script>
+const data = {
+  math: [
+    {
+      name: "Functions",
+      frequency: "9/10",
+      priority: "High",
+      note: "Always appears in graph questions. Focus on domain, range, transformations. Check intercepts first."
+    },
+    {
+      name: "Calculus",
+      frequency: "8/10",
+      priority: "High",
+      note: "Derivatives and applications are key. Expect rate of change questions."
+    },
+    {
+      name: "Algebra",
+      frequency: "7/10",
+      priority: "Medium",
+      note: "Factorisation and equations are frequently tested."
+    }
+  ]
+};
+
+function render() {
+  const subject = document.getElementById("subject").value;
+  const container = document.getElementById("container");
+
+  container.innerHTML = "";
+
+  data[subject].forEach(t => {
+    container.innerHTML += `
+      <div class="card">
+        <div class="title">${t.name}</div>
+
+        <div class="meta">
+          Appeared: ${t.frequency}
+          <span class="priority">${t.priority}</span>
+        </div>
+
+        <div class="note">
+          ${t.note}
+        </div>
+      </div>
+    `;
+  });
+}
+
+render();
+</script>
+
+</body>
+  </html>
